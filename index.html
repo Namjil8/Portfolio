@@ -95,109 +95,102 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hello { position: relative; z-index: 1; }
 
-  /* ---------- Section links: keyboard from Figma ("Pink portfolio keyboard"), 716 x 359 at full size ---------- */
+  /* ---------- Section links: keyboard from Figma ("Pink portfolio keyboard", 716 x 289), shown at 85% ---------- */
   .keychain {
     position: relative; z-index: 1;
-    width: min(609px, 100%);                     /* 85% of the Figma size */
+    width: min(609px, 100%);
     margin-top: clamp(40px, 7vh, 64px);
     container-type: inline-size;
   }
   .kb {
-    --k: min(.85px, calc(100cqw / 716));          /* 1 design pixel at 85%, smaller still when the column is narrower */
-    --press: #ad9bbf;
+    /* 1 design pixel at 85%; on narrow screens the whole keyboard scales down as one piece, layout unchanged */
+    --k: min(.85px, calc(100cqw / 716));
     position: relative; z-index: 1; display: flex; flex-direction: column;
-    margin-bottom: calc(20 * var(--k));
-    padding: calc(14 * var(--k)) calc(17 * var(--k)) calc(20 * var(--k)); border-radius: calc(29 * var(--k));
-    border: calc(1.8 * var(--k)) solid #fff;
-    background: linear-gradient(180deg, #fff 0%, #faf5ff 60%, #ede4f7 100%);
-    box-shadow: 0 calc(15 * var(--k)) 0 #ad9bbf, 0 calc(20 * var(--k)) calc(12.5 * var(--k)) rgba(173,155,191,.27), inset 0 calc(-2 * var(--k)) calc(5 * var(--k)) rgba(171,144,190,.21), inset 0 calc(2 * var(--k)) calc(4 * var(--k)) rgba(255,255,255,.9);
+    margin-bottom: calc(14 * var(--k));
+    padding: calc(14 * var(--k)); border-radius: calc(24 * var(--k));
+    border: calc(1 * var(--k)) solid #ddd8e5;
+    background: #f8f7fa;
+    box-shadow: 0 calc(8 * var(--k)) 0 #c4bdcf, 0 calc(14 * var(--k)) calc(24 * var(--k)) rgba(83,73,99,.14);
     font-family: "Inter", var(--font);
     color: #000;
   }
   .bed {
-    display: flex; flex-direction: column; gap: calc(8.5 * var(--k));
-    padding: calc(12 * var(--k)) calc(13 * var(--k)) calc(23 * var(--k)); border-radius: calc(21 * var(--k));
-    border: calc(1.3 * var(--k)) solid #c5b0d7;
-    background: linear-gradient(180deg, #cebddf 0%, #e6daf0 100%);
-    box-shadow: inset 0 calc(-2 * var(--k)) calc(3 * var(--k)) rgba(255,255,255,.14), inset 0 calc(4 * var(--k)) calc(9 * var(--k)) rgba(173,155,191,.42);
+    position: relative; display: flex; flex-direction: column; gap: calc(8 * var(--k));
+    padding: calc(9 * var(--k)) calc(9 * var(--k)) calc(12 * var(--k)); border-radius: calc(15 * var(--k));   /* Figma: 14, but the bed is fixed at 259 high, so 12 is what shows */
+    border: calc(1 * var(--k)) solid #dcd5e5;
+    background: #e6e1ec;
+    box-shadow: inset 0 calc(2 * var(--k)) calc(5 * var(--k)) rgba(122,110,145,.13);
   }
-  .kb .row { display: flex; gap: calc(4 * var(--k)); height: calc(94.4 * var(--k)); }
-  .kb .row.space-row { height: calc(78 * var(--k)); }
+  .kb .row { display: flex; gap: calc(7 * var(--k)); height: calc(78 * var(--k)); }
+  .kb .row.space-row { height: calc(64 * var(--k)); }
   .key {
-    --bg: linear-gradient(180deg, #fff 0%, #fefafe 38%, #f3edf8 100%);
-    position: relative; flex: none; width: calc(var(--w) * var(--k)); min-width: 0;
-    display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
-    padding: calc(11 * var(--k)) calc(13 * var(--k)); border-radius: calc(12 * var(--k));
-    border: calc(1.25 * var(--k)) solid rgba(255,255,255,.8);
-    background: var(--bg);
-    box-shadow: inset 0 calc(2 * var(--k)) calc(3 * var(--k)) rgba(255,255,255,.58), 0 calc(8 * var(--k)) 0 var(--press), 0 calc(9 * var(--k)) calc(2.5 * var(--k)) rgba(173,155,191,.36);
+    --face: #fefdfe; --edge: #e5dfed; --press: #bfb6cc;
+    position: relative; flex: none; width: calc(var(--w) * var(--k)); min-width: 0; height: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: calc(5 * var(--k));
+    padding: 0 calc(13 * var(--k)); border-radius: calc(8 * var(--k));
+    border: calc(1 * var(--k)) solid var(--edge);
+    background: var(--face);
+    box-shadow: 0 calc(4 * var(--k)) 0 var(--press), 0 calc(3 * var(--k)) calc(4 * var(--k)) rgba(114,104,129,.15);
     color: #000; text-decoration: none; cursor: pointer;
     -webkit-tap-highlight-color: transparent; user-select: none;
     transition: transform .08s ease-out, box-shadow .08s ease-out, filter .2s;
   }
+  button.key { font: inherit; color: #000; appearance: none; -webkit-appearance: none; }
   .key.grow { flex: 1 0 0; width: auto; }
-  .key:hover { filter: brightness(1.02) saturate(1.06); }
+  .key:hover { filter: brightness(1.02); }
   .key:active, .key.down {
-    transform: translateY(calc(6 * var(--k)));
-    box-shadow: inset 0 calc(2 * var(--k)) calc(3 * var(--k)) rgba(255,255,255,.58), 0 calc(2 * var(--k)) 0 var(--press), 0 calc(3 * var(--k)) calc(2 * var(--k)) rgba(173,155,191,.36);
+    transform: translateY(calc(4 * var(--k)));
+    box-shadow: 0 0 0 var(--press), 0 calc(1 * var(--k)) calc(2 * var(--k)) rgba(114,104,129,.15);
   }
   .key:focus-visible { outline: 2px solid #005BFF; outline-offset: 3px; }
   .key .sticker {
-    flex: none; display: flex; align-items: center; justify-content: center;
-    width: calc(36 * var(--k)); height: calc(36 * var(--k)); border-radius: calc(12 * var(--k));
-    border: calc(1 * var(--k)) solid var(--sb, rgba(255,255,255,.52));
-    background: var(--sf, rgba(255,255,255,.82));
-    box-shadow: 0 calc(2 * var(--k)) calc(3 * var(--k)) rgba(173,155,191,.2), inset 0 calc(1 * var(--k)) calc(2 * var(--k)) rgba(255,255,255,.52);
+    position: relative; flex: none; display: flex; align-items: center; justify-content: center;
+    width: calc(28 * var(--k)); height: calc(28 * var(--k)); border-radius: calc(12 * var(--k));
+    box-shadow: 0 calc(2 * var(--k)) calc(3 * var(--k)) rgba(173,155,191,.2);
   }
-  .key .klabel { font-weight: 700; font-size: calc(var(--fz) * var(--k)); letter-spacing: calc(-0.26 * var(--k)); line-height: normal; white-space: nowrap; }
-  .key.qic     { --w: 189; --fz: 20;   --bg: linear-gradient(180deg, #e0e1ff 0%, #dcddf3 38%, #a7aafa 100%); }
-  .key.skill   { --w: 179; --fz: 20; --sf: rgba(205,182,238,.85); --sb: rgba(205,182,238,.52); }
-  .key.ozon    { --fz: 20;   --bg: linear-gradient(180deg, #fff0fa 0%, #fbd4eb 38%, #f3b3da 100%); }
-  .key.tsum    { --w: 181; --fz: 20; --sf: rgba(181,231,174,.85); --sb: rgba(181,231,174,.52); }
-  .key.pet     { --fz: 20;   --bg: linear-gradient(180deg, #fcffe7 0%, #f1f8c6 38%, #e1efa2 100%); }
-  .key.brand   { --w: 208; --fz: 20; --sf: rgba(243,179,218,.85); --sb: rgba(243,179,218,.52); }
-  .key .sticker.logo { overflow: hidden; padding: 0; }
-  .key .sticker.logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .key.pet .sticker { box-shadow: 0 calc(2 * var(--k)) calc(1.5 * var(--k)) rgba(173,155,191,.2), inset 0 calc(1 * var(--k)) calc(2 * var(--k)) rgba(255,255,255,.52); }
+  .key .sticker::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 calc(1 * var(--k)) calc(2 * var(--k)) rgba(255,255,255,.52); pointer-events: none; }
+  .key .sticker.logo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: calc(12 * var(--k)); }
+  .key .sticker.soft {
+    border: calc(1 * var(--k)) solid rgba(255,255,255,.52); background: rgba(255,255,255,.82);
+    box-shadow: none; filter: drop-shadow(0 calc(2 * var(--k)) calc(1.5 * var(--k)) rgba(173,155,191,.2));
+  }
+  .key.brand .sticker.soft { background: rgba(255,255,255,.85); }
+  .key .klabel { font-weight: 600; font-size: calc(18 * var(--k)); letter-spacing: calc(-0.24 * var(--k)); line-height: normal; white-space: nowrap; }
+  .key.qic   { --w: 189; }
+  .key.skill { --w: 179; }
+  .key.tsum  { --w: 169; }
+  .key.brand { --w: 201; }
   /* symbols exported from Figma, placed exactly as in the frame */
-  .sym { position: relative; width: calc(24 * var(--k)); height: calc(24 * var(--k)); overflow: hidden; flex: none; }
+  .sym { position: relative; width: calc(21 * var(--k)); height: calc(21 * var(--k)); overflow: hidden; flex: none; }
   .sym i, .sym b { position: absolute; display: block; }
   .sym img { display: block; max-width: none; width: 100%; height: 100%; }
   .sym.heart i { inset: 26.07% 17.27% 18.75% 17.27%; }
-  .sym.heart b { inset: -6.09% -5.13%; }
-  .sym.tulip img { width: 100%; height: 100%; }
-  .sym.spacebar { opacity: .83; }
+  .sym.heart b { inset: -4.32% -3.64%; }
+  .sym.tulip i { inset: 28.57% 16.67% 11.9% 16.67%; }
+  .sym.tulip b { inset: -6% -5.36%; }
+  .sym.spacebar { width: calc(24 * var(--k)); height: calc(24 * var(--k)); opacity: .83; }
   .sym.spacebar i { inset: 40.63% 18.75% 37.5% 18.75%; }
   .sym.spacebar b { inset: -15.36% -5.37% -15.36% -5.38%; }
   /* modifier keys */
-  .key.mod { align-items: center; justify-content: center; gap: calc(1 * var(--k)); padding: 0; border-radius: calc(11 * var(--k)); }
-  .key.mod .glyph { font-weight: 500; font-size: calc(23 * var(--k)); line-height: normal; }
-  .key.mod .cap, .key .cap { font-weight: 700; font-size: calc(10 * var(--k)); line-height: normal; white-space: nowrap; }
-  .key.bksp  { --w: 104; --bg: linear-gradient(180deg, #fbf4ff 0%, #efe4fa 38%, #dccaf0 100%); }
+  .key.mod, .key.shift, .key.enter { --face: #efeaf6; --edge: #dbd2e7; align-items: center; padding: 0; font-weight: 500; line-height: normal; white-space: nowrap; }
+  .key.mod { gap: calc(1 * var(--k)); }
+  .key .glyph { font-size: calc(23 * var(--k)); }
+  .key .cap { font-size: calc(10 * var(--k)); letter-spacing: .calc(55 * var(--k)); }
+  .key.bksp  { --w: 104; }
   .key.tab   { --w: 62; }
-  button.key { font: inherit; color: #000; appearance: none; -webkit-appearance: none; }
-  .key.shift { --w: 119; flex-direction: row; align-items: center; justify-content: center; padding: 0; --bg: linear-gradient(180deg, #fff0fa 0%, #fbd4eb 38%, #f3b3da 100%); }
-  .key.enter { --w: 143; flex-direction: row; align-items: center; justify-content: center; gap: calc(8 * var(--k)); padding: 0; }
-  .key.shift .cap, .key.enter .cap { font-size: calc(12 * var(--k)); }
-  .key.enter .smiley { width: calc(37 * var(--k)); height: calc(38 * var(--k)); display: block; flex: none; }
-  .key.space { justify-content: center; padding: 0 calc(15 * var(--k)); --bg: linear-gradient(180deg, #f4eafe 0%, #e6d6f9 38%, #cdb6ee 100%); }
+  .key.shift { --w: 119; flex-direction: row; }
+  .key.enter { --w: 143; flex-direction: row; gap: calc(8 * var(--k)); }
+  .key.enter .smiley { width: calc(25 * var(--k)); height: calc(25.676 * var(--k)); display: block; flex: none; }
+  .key.space { --face: #dcd0fa; --edge: #cdbeed; --press: #ac99d1; padding: 0 calc(15 * var(--k)); gap: 0; }
   .key.space .legend { width: 100%; display: flex; align-items: center; justify-content: space-between; overflow: hidden; }
   .key.space .num { font-weight: 700; font-size: calc(11 * var(--k)); letter-spacing: .calc(75 * var(--k)); line-height: normal; }
-  .key.space .klabel { --fz: 20; }                /* same style and size as the project keys */
+  .key.space .klabel { font-size: calc(23 * var(--k)); }
+
   /* little yellow characters that hide under the keyboard (Tab lets them out) */
   .critters { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
   .critter { position: absolute; left: 0; top: 0; width: 64px; height: 61px; opacity: 0; will-change: transform; }
   .critter img { display: block; width: 100%; height: 100%; transform-origin: 50% 92%; }
   .runner { position: fixed; left: 0; top: 0; width: 100px; height: 95px; z-index: 40; pointer-events: none; display: none; will-change: transform, opacity; }
-  /* phones: the six project keys in two columns, About me full width, modifier keys left out */
-  @media (max-width: 600px) {
-    .kb { --k: .62px; }
-    .bed { display: grid; grid-template-columns: 1fr 1fr; gap: calc(8.5 * var(--k)) calc(4 * var(--k)); }
-    .kb .row { display: contents; }
-    .key { width: auto; height: calc(94.4 * var(--k)); }
-    .key.mod, .key.shift, .key.enter { display: none; }
-    .key.space { grid-column: 1 / -1; height: calc(78 * var(--k)); }
-  }
 
   /* ---------- Floating instant photo ---------- */
   /* ---------- Silver lanyard badge ---------- */
@@ -375,21 +368,21 @@
       <div class="kb">
         <div class="bed">
         <div class="row">
-          <a class="key qic" href="#qic"><span class="sticker logo"><img src="images/keyboard/qic.png" alt=""></span><span class="klabel">QIC super app</span></a>
-          <a class="key skill" href="#skillbox"><span class="sticker logo"><img src="images/keyboard/skillbox.png" alt=""></span><span class="klabel">Skillbox</span></a>
-          <a class="key ozon grow" href="#ozon"><span class="sticker logo"><img src="images/keyboard/ozon.png" alt=""></span><span class="klabel">Ozon App</span></a>
+          <a class="key qic" href="#qic"><span class="sticker logo"><img src="images/keyboard/k2-qic.png" alt=""></span><span class="klabel">QIC super app</span></a>
+          <a class="key skill" href="#skillbox"><span class="sticker logo"><img src="images/keyboard/k2-skillbox.png" alt=""></span><span class="klabel">Skillbox</span></a>
+          <a class="key ozon grow" href="#ozon"><span class="sticker logo"><img src="images/keyboard/k2-ozon.png" alt=""></span><span class="klabel">Ozon App</span></a>
           <button type="button" class="key mod bksp" data-eject aria-label="Print the photo again"><span class="glyph">⌫</span><span class="cap">BACKSPACE</span></button>
         </div>
         <div class="row">
           <button type="button" class="key mod tab" data-critters aria-label="Let the little characters out"><span class="glyph">⇥</span><span class="cap">TAB</span></button>
-          <a class="key tsum" href="#tsum"><span class="sticker logo"><img src="images/keyboard/tsum.png" alt=""></span><span class="klabel">TSUM B2B apps</span></a>
-          <a class="key pet grow" href="#pet"><span class="sticker"><span class="sym heart"><i><b><img src="images/keyboard/heart-red.svg" alt=""></b></i></span></span><span class="klabel">Pet projects</span></a>
-          <a class="key brand" href="#branding"><span class="sticker"><span class="sym tulip"><img src="images/keyboard/tulip.svg" alt=""></span></span><span class="klabel">Branding Kalmykia</span></a>
+          <a class="key tsum" href="#tsum"><span class="sticker logo"><img src="images/keyboard/k2-tsum.png" alt=""></span><span class="klabel">TSUM B2B apps</span></a>
+          <a class="key pet grow" href="#pet"><span class="sticker soft"><span class="sym heart"><i><b><img src="images/keyboard/k2-heart.svg" alt=""></b></i></span></span><span class="klabel">Pet projects</span></a>
+          <a class="key brand" href="#branding"><span class="sticker soft"><span class="sym tulip"><i><b><img src="images/keyboard/k2-tulip.svg" alt=""></b></i></span></span><span class="klabel">Branding Kalmykia</span></a>
         </div>
         <div class="row space-row">
           <button type="button" class="key shift" data-spin="-1" aria-label="Spin the photo"><span class="cap">SHIFT</span></button>
-          <a class="key space grow" href="#about"><span class="legend"><span class="num">07</span><span class="klabel">About me</span><span class="sym spacebar"><i><b><img src="images/keyboard/space.svg" alt=""></b></i></span></span></a>
-          <button type="button" class="key enter" data-cover aria-label="Send a little character to hide the face in the photo"><img class="smiley" src="images/keyboard/smiley.svg" alt=""><span class="cap">ENTER</span></button>
+          <a class="key space grow" href="#about"><span class="legend"><span class="num">07</span><span class="klabel">About me</span><span class="sym spacebar"><i><b><img src="images/keyboard/k2-space.svg" alt=""></b></i></span></span></a>
+          <button type="button" class="key enter" data-cover aria-label="Send a little character to hide the face in the photo"><img class="smiley" src="images/keyboard/k2-smiley.svg" alt=""><span class="cap">ENTER</span></button>
         </div>
         </div>
       </div>
@@ -456,10 +449,10 @@
     <div class="job" id="pet">
       <div class="job-meta"><h3>Pet projects</h3><span>Side work</span></div>
       <div class="cards">
-        <a class="card" href="cases/clean-fight.html">
+        <div class="card">
           <div class="cover"><img src="images/clean-fight.gif" alt="Clean Fight character" loading="lazy"></div>
           <h4><span>Clean Fight</span></h4><p>Pet project · Product design</p>
-        </a>
+        </div>
         <a class="card" href="https://apps.apple.com/us/app/%D1%85%D0%B0%D0%BB%D1%8C%D0%BC%D0%B3-%D0%BA%D0%B5%D0%BB%D0%BD/id797020738" target="_blank" rel="noopener">
           <div class="cover"><img src="images/Cover%20Khalmg%20keln%20app.png" alt="Khalmg Keln app: translator and alphabet screens" loading="lazy"></div>
           <h4><span>Khalmg Keln App</span></h4><p>Kalmyk language app · Pet project</p>
